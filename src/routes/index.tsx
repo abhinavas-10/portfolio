@@ -98,22 +98,22 @@ const projects = [
     caseStudy: false,
   },
   {
-  number: "03",
-slug: "serviceflow",
-hasScreenshot: false,
-screenshotPath: "/projects/smartschedule.png",
-title: "SmartSchedule — Intelligent Timetable Generator",
-subtitle: "Intelligent academic scheduling platform",
-monogram: "SS",
-alt: "SmartSchedule intelligent timetable generator",
-problem:
-  "Creating college timetables manually is difficult when managing subjects, faculty availability, classrooms, divisions, and scheduling constraints.",
-solution:
-  "An intelligent timetable generation system that manages academic resources, applies scheduling constraints, generates timetables, and helps identify scheduling conflicts.",
-stack: ["React", "TypeScript", "FastAPI", "Python", "SQLAlchemy", "SQLite"],
-liveUrl: "https://smartschedule-frontend-jade.vercel.app",
-githubUrl: null,
-caseStudy: false,
+    number: "03",
+    slug: "foodrush",
+    hasScreenshot: false,
+    screenshotPath: "/projects/foodrush.png",
+    title: "FoodRush — Food Delivery Platform",
+    subtitle: "Mobile-first restaurant discovery and delivery demo",
+    monogram: "FR",
+    alt: "FoodRush food delivery platform",
+    problem:
+      "Finding a restaurant, placing an order, and following its progress should feel like one clear journey.",
+    solution:
+      "A mobile-first full-stack demo with restaurant discovery, cart and demo order placement, role-based tools for customers, restaurant owners, and delivery partners, plus live order updates.",
+    stack: ["React", "TypeScript", "Django REST Framework", "Python", "PostgreSQL", "SQLite"],
+    liveUrl: "https://food-rush-mu.vercel.app/",
+    githubUrl: "https://github.com/abhinavas-10/FoodRush",
+    caseStudy: false,
   },
 ];
 
@@ -707,7 +707,7 @@ function Portfolio() {
       <SectionLabel number="03">Selected work</SectionLabel>
           <div className="work-heading">
             <h2 id="work-title">BUILT TO<br />BE USED.</h2>
-        <p>Three projects built around real workflows: shopping, link safety, and service tasks.</p>
+        <p>Selected projects in e-commerce, phishing detection, and food delivery.</p>
           </div>
           <div className="projects">
             {projects.map((project, index) => <Project key={project.title} project={project} index={index} />)}

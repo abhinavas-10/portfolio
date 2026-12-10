@@ -181,7 +181,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .project-visual-grid i { width: .42rem; aspect-ratio: 1; border: 1px solid var(--signal); }
 .project-placeholder-phishield::before { background-size: clamp(2rem, 4vw, 4.5rem) 100%; transform: skewX(-10deg) scale(1.15); }
 .project-placeholder-phishield .project-visual-grid i { border-radius: 50%; background: var(--signal); }
-.project-placeholder-serviceflow::before { background-size: 100% clamp(2rem, 4vw, 4.5rem); transform: rotate(-8deg) scale(1.15); }
+.project-placeholder-foodrush::before { background-size: 100% clamp(2rem, 4vw, 4.5rem); transform: rotate(-8deg) scale(1.15); }
 .project-visual:hover .project-placeholder strong { transform: translate3d(2.5%, -2.5%, 0); }
 .case-cover-placeholder { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: .8rem; overflow: hidden; background: var(--muted); color: var(--foreground); text-align: center; text-transform: uppercase; }
 .case-cover-placeholder::before { content: ""; position: absolute; inset: 12%; border: 1px solid color-mix(in oklab, currentColor 32%, transparent); transform: skewY(-8deg); }
