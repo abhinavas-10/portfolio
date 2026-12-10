@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 // every Resume button on the site becomes a direct PDF download (same tab,
 // download attribute). No other changes needed.
 const RESUME_AVAILABLE = true;
-const RESUME_PATH = "/resume.pdf";
+const RESUME_PATH = "/Abhinav%20a%20s.pdf";
 const RESUME_FILE_NAME = "Abhinav a s.pdf";
 
 export const Route = createFileRoute("/")({
