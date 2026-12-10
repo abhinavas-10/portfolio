@@ -11,13 +11,10 @@ import type { MotionValue, Variants } from "motion/react";
 import { ArrowRight, ArrowUpRight, Download, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-// ===== Resume =====
-// Upload the PDF to public/resume.pdf, then flip RESUME_AVAILABLE to true —
-// every Resume button on the site becomes a direct PDF download (same tab,
-// download attribute). No other changes needed.
+// ===== Resume and certificates =====
 const RESUME_AVAILABLE = true;
-const RESUME_PATH = "/Abhinav%20a%20s.pdf";
-const RESUME_FILE_NAME = "Abhinav a s.pdf";
+const RESUME_PATH = "https://drive.google.com/file/d/1uF7sGO2SrIq1CH5CwO1ubQ8S-Hr2q7Yn/view?usp=sharing";
+const CERTIFICATES_URL = "https://drive.google.com/drive/folders/19XM01C6Ys4guD4tN00iTfVpxxaFGK4iD?usp=drive_link";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -336,6 +333,7 @@ function Hero() {
           {navLink("experience", "Experience")}
           {navLink("contact", "Contact")}
           <ResumeLink label="Resume" />
+          <a href={CERTIFICATES_URL} target="_blank" rel="noreferrer">Certificates</a>
           <ThemeToggle />
         </div>
       </nav>
@@ -359,6 +357,7 @@ function Hero() {
         <div className="hero-actions" aria-label="Portfolio links">
           <a className="primary-action" href="#work">View Projects <ArrowRight aria-hidden size={16} /></a>
           <ResumeLink label="View Resume" />
+          <a href={CERTIFICATES_URL} target="_blank" rel="noreferrer">Certificates <ArrowUpRight aria-hidden size={16} /></a>
           <a href="https://github.com/abhinavas-10" target="_blank" rel="noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/abhinav-a-s-korattiyil/" target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
@@ -576,6 +575,7 @@ function Contact() {
           <a href="https://www.linkedin.com/in/abhinav-a-s-korattiyil/" target="_blank" rel="noreferrer">LinkedIn</a>
           <a href="https://github.com/abhinavas-10" target="_blank" rel="noreferrer">GitHub</a>
           <ResumeLink label="Resume" />
+          <a href={CERTIFICATES_URL} target="_blank" rel="noreferrer">Certificates</a>
         </div>
         <a href="#top">Back to top</a>
       </div>
@@ -655,8 +655,8 @@ function ResumeLink({ label }: { label: string }) {
 
   if (RESUME_AVAILABLE) {
     return (
-      <a className="resume-ready" href={RESUME_PATH} download={RESUME_FILE_NAME} data-resume-path={RESUME_PATH}>
-        {label} <Download aria-hidden size={15} />
+      <a className="resume-ready" href={RESUME_PATH} target="_blank" rel="noreferrer" data-resume-path={RESUME_PATH}>
+        {label} <ArrowUpRight aria-hidden size={15} />
       </a>
     );
   }
@@ -675,7 +675,7 @@ function ResumeLink({ label }: { label: string }) {
         {label} <span className="resume-badge">Soon</span> <Download aria-hidden size={15} />
       </button>
       <span id={noticeId} className={`resume-toast${showNotice ? " resume-toast-visible" : ""}`} role="status">
-        {showNotice ? "Resume download will be available soon" : ""}
+        {showNotice ? "Resume link will be available soon" : ""}
       </span>
     </span>
   );
