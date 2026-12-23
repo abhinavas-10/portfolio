@@ -5,8 +5,6 @@ export const Route = createFileRoute("/api/public/media-status")({
     handlers: {
       GET: async ({ request }) => {
         try {
-          const mediaUrl = new URL("/hero-video.mp4", request.url);
-          const response = await fetch(mediaUrl, { method: "HEAD" });
           const slugs = ["nova", "phishield", "foodrush"] as const;
           const projectImages = Object.fromEntries(
             await Promise.all(
@@ -23,8 +21,7 @@ export const Route = createFileRoute("/api/public/media-status")({
             ),
           );
           return Response.json({
-            portfolioReel:
-              response.ok && Boolean(response.headers.get("content-type")?.startsWith("video/")),
+            portfolioReel: false,
             projectImages,
           });
         } catch {

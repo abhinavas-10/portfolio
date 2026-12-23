@@ -1,8 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useMotionValue, useSpring } from "motion/react";
 import type { Variants } from "motion/react";
-import { ArrowRight, ArrowUpRight, Menu, X, Moon, Sun } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ArrowDownRight,
+  Download,
+  Github,
+  Linkedin,
+  MapPin,
+  Menu,
+  X,
+  Moon,
+  Sun,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 // ===== Resume and certificates =====
@@ -122,30 +134,6 @@ const reveal: Variants = {
   }),
 };
 
-function LineReveal({
-  children,
-  index = 0,
-  className = "",
-}: {
-  children: React.ReactNode;
-  index?: number;
-  className?: string;
-}) {
-  return (
-    <span className={`block overflow-hidden ${className}`}>
-      <motion.span
-        className="block"
-        custom={index}
-        variants={reveal}
-        initial="hidden"
-        animate="visible"
-      >
-        {children}
-      </motion.span>
-    </span>
-  );
-}
-
 function SectionLabel({ number, children }: { number: string; children: React.ReactNode }) {
   return (
     <div className="section-label">
@@ -222,63 +210,10 @@ function MagneticLink({
   );
 }
 
-function CustomCursor() {
-  const cursorX = useMotionValue(-100);
-  const cursorY = useMotionValue(-100);
-  const springX = useSpring(cursorX, { stiffness: 650, damping: 42, mass: 0.35 });
-  const springY = useSpring(cursorY, { stiffness: 650, damping: 42, mass: 0.35 });
-  const [active, setActive] = useState(false);
-
-  useEffect(() => {
-    if (!window.matchMedia("(pointer: fine)").matches) return;
-    const move = (event: MouseEvent) => {
-      cursorX.set(event.clientX - 8);
-      cursorY.set(event.clientY - 8);
-    };
-    const over = (event: globalThis.MouseEvent) => {
-      const target = event.target;
-      setActive(target instanceof Element && Boolean(target.closest("a, button, [data-cursor]")));
-    };
-    window.addEventListener("mousemove", move);
-    window.addEventListener("mouseover", over);
-    return () => {
-      window.removeEventListener("mousemove", move);
-      window.removeEventListener("mouseover", over);
-    };
-  }, [cursorX, cursorY]);
-
-  return (
-    <motion.div
-      aria-hidden
-      className="custom-cursor"
-      data-active={active}
-      style={{ x: springX, y: springY }}
-    />
-  );
-}
-
 function Hero() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const [allowVideo, setAllowVideo] = useState(false);
-  useEffect(() => {
-    const query = window.matchMedia(
-      "(min-width: 801px) and (prefers-reduced-motion: no-preference)",
-    );
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
-      .connection;
-    const update = () => setAllowVideo(query.matches && !connection?.saveData);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
-  const [videoReady, setVideoReady] = useState(false);
-  const [videoFailed, setVideoFailed] = useState(false);
   const [activeSection, setActiveSection] = useState("top");
-  const { scrollYProgress } = useScroll();
-  const titleY = useTransform(scrollYProgress, [0, 0.25], [0, 120]);
-  const titleOpacity = useTransform(scrollYProgress, [0, 0.18], [1, 0.15]);
-
   useEffect(() => {
     const sections = ["top", "about", "skills", "work", "experience", "contact"]
       .map((id) => document.getElementById(id))
@@ -314,31 +249,6 @@ function Hero() {
 
   return (
     <header className="hero" id="top">
-      <div
-        className={`hero-media${videoReady && !videoFailed ? " hero-media-playing" : ""}`}
-        aria-hidden
-      >
-        {allowVideo && !videoFailed ? (
-          <video
-            className="hero-video"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster="/assets/hero-poster.svg"
-            onCanPlay={() => setVideoReady(true)}
-            onError={() => {
-              setVideoFailed(true);
-              setVideoReady(false);
-            }}
-          >
-            <source src="/hero-video.mp4" type="video/mp4" />
-          </video>
-        ) : null}
-        <div className="hero-overlay" />
-      </div>
-
       <nav
         className="hero-nav"
         aria-label="Primary navigation"
@@ -356,7 +266,7 @@ function Hero() {
         }}
       >
         <a className="wordmark" href="#top" aria-label="Back to top">
-          AAS / 26
+          AAS<span>.</span>
         </a>
         <button
           type="button"
@@ -372,54 +282,48 @@ function Hero() {
         <div id="nav-links" className="hero-nav-links" data-open={menuOpen}>
           {navLink("top", "Home")}
           {navLink("about", "About")}
-          {navLink("skills", "Skills")}
           {navLink("work", "Projects")}
           {navLink("experience", "Experience")}
           {navLink("contact", "Contact")}
-          <ResumeLink label="Resume" />
-          <a href={CERTIFICATES_URL} target="_blank" rel="noreferrer">
-            Certificates
+        </div>
+        <div className="hero-tools">
+          <a
+            href="https://github.com/abhinavas-10"
+            aria-label="GitHub"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Github aria-hidden size={23} />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/abhinav-a-s-korattiyil/"
+            aria-label="LinkedIn"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Linkedin aria-hidden size={22} />
           </a>
           <ThemeToggle />
         </div>
       </nav>
-
-      <motion.div className="hero-type" style={{ y: titleY, opacity: titleOpacity }}>
-        <p className="hero-kicker">Bengaluru, India · Open to work</p>
-        <h1>
-          <LineReveal index={0}>ABHINAV A S</LineReveal>
-          <LineReveal index={1} className="hero-role">
-            PYTHON FULL STACK DEVELOPER
-          </LineReveal>
-        </h1>
-      </motion.div>
-
-      <div className="hero-bottom">
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15, duration: 0.4 }}
-        >
-          I build web applications with Python, Django and React. I am looking for a full-time
-          backend or full-stack developer role.
-        </motion.p>
-        <div className="hero-actions" aria-label="Portfolio links">
+      <div className="hero-intro">
+        <div className="hero-status">
+          <span>Open to work</span>
+          <span>
+            <MapPin size={18} aria-hidden /> Bengaluru, India
+          </span>
+        </div>
+        <h1>ABHINAV A S</h1>
+        <p className="hero-role">Python Full Stack Developer</p>
+        <p className="hero-description">
+          I build web applications and REST APIs with Python, Django, React and SQL.
+        </p>
+        <div className="hero-actions">
           <a className="primary-action" href="#work">
-            View Projects <ArrowRight aria-hidden size={16} />
+            View Projects <ArrowDownRight aria-hidden size={22} />
           </a>
-          <ResumeLink label="View Resume" />
-          <a href={CERTIFICATES_URL} target="_blank" rel="noreferrer">
-            Certificates <ArrowUpRight aria-hidden size={16} />
-          </a>
-          <a href="https://github.com/abhinavas-10" target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-          <a
-            href="https://www.linkedin.com/in/abhinav-a-s-korattiyil/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            LinkedIn
+          <a href={RESUME_PATH} download="Abhinav-A-S-Resume.pdf">
+            Download Resume <Download aria-hidden size={21} />
           </a>
         </div>
       </div>
@@ -765,7 +669,6 @@ function Portfolio() {
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <CustomCursor />
       <div className="grain" aria-hidden />
       <main id="main-content">
         <Hero />
