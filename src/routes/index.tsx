@@ -3,7 +3,6 @@ import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 
 import { motion, useMotionValue, useSpring } from "motion/react";
 import type { Variants } from "motion/react";
 import {
-  ArrowRight,
   ArrowUpRight,
   ArrowDownRight,
   Download,
@@ -15,6 +14,7 @@ import {
   Moon,
   Sun,
 } from "lucide-react";
+import { PortraitViewer } from "@/components/PortraitViewer";
 import { Button } from "@/components/ui/button";
 
 // ===== Resume and certificates =====
@@ -68,60 +68,6 @@ const skills = [
   "React",
   "TypeScript",
   "Git",
-];
-
-const projects = [
-  {
-    number: "01",
-    slug: "nova",
-    title: "NOVA",
-    subtitle: "Fashion e-commerce platform",
-    hasScreenshot: true,
-    screenshotPath: "/projects/nova.jpg",
-    alt: "NOVA streetwear storefront",
-    problem: "The catalog was slow to load and some products had no matching photos.",
-    solution:
-      "I cached public catalog responses and added photo checks. Of 75 products, 47 had matching images. The other 28 are still available to staff for updates.",
-    details:
-      "I kept the full inventory in the admin view and added a filter for missing photos. The storefront reads a separate public catalog with a 60-second cache. I also resolved 54 TypeScript errors and verified the production build.",
-    stack: ["React", "TypeScript", "Django REST Framework", "PostgreSQL", "Cloudinary"],
-    liveUrl: "https://nova-fashion-house.vercel.app/",
-    githubUrl: "https://github.com/abhinavas-10/NOVA",
-  },
-  {
-    number: "02",
-    slug: "phishield",
-    title: "PHISHIELD",
-    subtitle: "Machine learning for phishing detection",
-    hasScreenshot: true,
-    screenshotPath: "/projects/phishield.jpg",
-    alt: "PHISHIELD URL scanner and scan form",
-    problem:
-      "How can a user tell the difference between a phishing prediction and a scan that failed?",
-    solution:
-      "I connected a React scanner to a Flask prediction API. The interface separates sample data, invalid input, failed requests and completed predictions.",
-    stack: ["Python", "Flask", "Scikit-learn", "React", "TypeScript"],
-    liveUrl: "https://phishield-gamma.vercel.app/",
-    githubUrl: "https://github.com/abhinavas-10/PHISHIELD",
-  },
-  {
-    number: "03",
-    slug: "foodrush",
-    title: "FoodRush",
-    subtitle: "Food delivery platform",
-    hasScreenshot: true,
-    screenshotPath: "/projects/foodrush.jpg",
-    alt: "FoodRush restaurant discovery page",
-    problem:
-      "Customers, restaurant owners and delivery partners need different views of the same order.",
-    solution:
-      "I built a demo ordering flow with three role-specific views, from restaurant discovery and checkout to live delivery updates.",
-    details:
-      "Customers browse restaurants and place a demo order. Restaurant owners manage incoming orders, and delivery partners update delivery progress. The React interface shows status changes from the Django REST API so customers can follow their order.",
-    stack: ["React", "TypeScript", "Python", "Django REST Framework", "PostgreSQL"],
-    liveUrl: "https://food-rush-mu.vercel.app/",
-    githubUrl: "https://github.com/abhinavas-10/FoodRush",
-  },
 ];
 
 const easeOut = [0.16, 1, 0.3, 1] as const;
@@ -282,7 +228,7 @@ function Hero() {
         <div id="nav-links" className="hero-nav-links" data-open={menuOpen}>
           {navLink("top", "Home")}
           {navLink("about", "About")}
-          {navLink("work", "Projects")}
+          <Link to="/work">Projects</Link>
           {navLink("experience", "Experience")}
           {navLink("contact", "Contact")}
         </div>
@@ -306,26 +252,29 @@ function Hero() {
           <ThemeToggle />
         </div>
       </nav>
-      <div className="hero-intro">
-        <div className="hero-status">
-          <span>Open to work</span>
-          <span>
-            <MapPin size={18} aria-hidden /> Bengaluru, India
-          </span>
+      <div className="hero-layout">
+        <div className="hero-intro">
+          <div className="hero-status">
+            <span>Open to work</span>
+            <span>
+              <MapPin size={18} aria-hidden /> Bengaluru, India
+            </span>
+          </div>
+          <h1>ABHINAV A S</h1>
+          <p className="hero-role">Python Full Stack Developer</p>
+          <p className="hero-description">
+            I build web applications and REST APIs with Python, Django, React and SQL.
+          </p>
+          <div className="hero-actions">
+            <Link className="primary-action" to="/work">
+              View Projects <ArrowDownRight aria-hidden size={22} />
+            </Link>
+            <a href={RESUME_PATH} download="Abhinav-A-S-Resume.pdf">
+              Download Resume <Download aria-hidden size={21} />
+            </a>
+          </div>
         </div>
-        <h1>ABHINAV A S</h1>
-        <p className="hero-role">Python Full Stack Developer</p>
-        <p className="hero-description">
-          I build web applications and REST APIs with Python, Django, React and SQL.
-        </p>
-        <div className="hero-actions">
-          <a className="primary-action" href="#work">
-            View Projects <ArrowDownRight aria-hidden size={22} />
-          </a>
-          <a href={RESUME_PATH} download="Abhinav-A-S-Resume.pdf">
-            Download Resume <Download aria-hidden size={21} />
-          </a>
-        </div>
+        <PortraitViewer />
       </div>
     </header>
   );
@@ -386,80 +335,6 @@ function Skills() {
     </section>
   );
 }
-function Project({ project, index }: { project: (typeof projects)[number]; index: number }) {
-  return (
-    <article className={`project ${index % 2 ? "project-reverse" : ""}`}>
-      <a
-        className="project-visual"
-        href={project.liveUrl}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={`Open ${project.title} demo in a new tab`}
-      >
-        {project.hasScreenshot && project.screenshotPath ? (
-          <img
-            src={project.screenshotPath}
-            width={1280}
-            height={800}
-            alt={project.alt}
-            loading="lazy"
-            decoding="async"
-          />
-        ) : (
-          <span>{project.title}</span>
-        )}
-      </a>
-      <div className="project-copy">
-        <p className="project-type">Selected work / {project.number}</p>
-        <h3>{project.title}</h3>
-        <p className="project-subtitle">{project.subtitle}</p>
-        <div className="case-note">
-          <span>Problem</span>
-          <p>{project.problem}</p>
-        </div>
-        <div className="case-note">
-          <span>Solution</span>
-          <p>{project.solution}</p>
-        </div>
-        {project.details && (
-          <details className="build-notes">
-            <summary>How I built it</summary>
-            <p>{project.details}</p>
-          </details>
-        )}
-        <ul className="stack-list" aria-label="Technology stack">
-          {project.stack.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-        <div className="project-links">
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`${project.title} live demo`}
-          >
-            Live Demo <ArrowUpRight aria-hidden size={17} />
-          </a>
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`${project.title} on GitHub`}
-          >
-            GitHub <ArrowUpRight aria-hidden size={17} />
-          </a>
-          {project.slug === "phishield" && (
-            <Link to="/work/phishield">
-              Case Study <ArrowRight aria-hidden size={17} />
-            </Link>
-          )}
-        </div>
-      </div>
-    </article>
-  );
-}
-
 function Experience() {
   return (
     <section className="experience section-pad" id="experience">
@@ -674,22 +549,6 @@ function Portfolio() {
         <Hero />
         <About />
         <Skills />
-        <section className="work section-pad" id="work" aria-labelledby="work-title">
-          <SectionLabel number="03">Selected work</SectionLabel>
-          <div className="work-heading">
-            <h2 id="work-title">
-              BUILT TO
-              <br />
-              BE USED.
-            </h2>
-            <p>Selected projects in e-commerce, phishing detection, and food delivery.</p>
-          </div>
-          <div className="projects">
-            {projects.map((project, index) => (
-              <Project key={project.title} project={project} index={index} />
-            ))}
-          </div>
-        </section>
         <Experience />
         <Contact />
       </main>

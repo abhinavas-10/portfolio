@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WorkIndexRouteImport } from './routes/work.index'
 import { Route as WorkPhishieldRouteImport } from './routes/work.phishield'
 import { Route as ApiPublicMediaStatusRouteImport } from './routes/api.public.media-status'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkIndexRoute = WorkIndexRouteImport.update({
+  id: '/work/',
+  path: '/work/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkPhishieldRoute = WorkPhishieldRouteImport.update({
@@ -32,30 +38,35 @@ const ApiPublicMediaStatusRoute = ApiPublicMediaStatusRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/work/phishield': typeof WorkPhishieldRoute
+  '/work/': typeof WorkIndexRoute
   '/api/public/media-status': typeof ApiPublicMediaStatusRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/work/phishield': typeof WorkPhishieldRoute
+  '/work': typeof WorkIndexRoute
   '/api/public/media-status': typeof ApiPublicMediaStatusRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/work/phishield': typeof WorkPhishieldRoute
+  '/work/': typeof WorkIndexRoute
   '/api/public/media-status': typeof ApiPublicMediaStatusRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/work/phishield' | '/api/public/media-status'
+  fullPaths: '/' | '/work/phishield' | '/work/' | '/api/public/media-status'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/work/phishield' | '/api/public/media-status'
-  id: '__root__' | '/' | '/work/phishield' | '/api/public/media-status'
+  to: '/' | '/work/phishield' | '/work' | '/api/public/media-status'
+  id:
+    '__root__' | '/' | '/work/phishield' | '/work/' | '/api/public/media-status'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   WorkPhishieldRoute: typeof WorkPhishieldRoute
+  WorkIndexRoute: typeof WorkIndexRoute
   ApiPublicMediaStatusRoute: typeof ApiPublicMediaStatusRoute
 }
 
@@ -66,6 +77,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/': {
+      id: '/work/'
+      path: '/work'
+      fullPath: '/work/'
+      preLoaderRoute: typeof WorkIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/work/phishield': {
@@ -88,6 +106,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   WorkPhishieldRoute: WorkPhishieldRoute,
+  WorkIndexRoute: WorkIndexRoute,
   ApiPublicMediaStatusRoute: ApiPublicMediaStatusRoute,
 }
 export const routeTree = rootRouteImport
