@@ -38,11 +38,12 @@ function NotFoundComponent() {
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
-  const reportableError = error instanceof Error ? error : new Error(String(error));
   const router = useRouter();
   useEffect(() => {
-    reportLovableError(reportableError, { boundary: "tanstack_root_error_component" });
-  }, [reportableError]);
+    reportLovableError(error instanceof Error ? error : new Error(String(error)), {
+      boundary: "tanstack_root_error_component",
+    });
+  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -80,11 +81,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ABHINAV A S — Software Developer | AI & Data Science" },
-      { name: "description", content: "Software Developer and AI & Data Science graduate building practical software products with Python, AI, full-stack development, and modern web technologies." },
+      { title: "Abhinav A S — Python Full Stack Developer in Bengaluru" },
+      {
+        name: "description",
+        content:
+          "I build Django and Flask APIs and React applications. Explore my e-commerce, phishing detection and food delivery projects, resume and experience.",
+      },
       { name: "author", content: "Abhinav A S" },
-      { property: "og:title", content: "ABHINAV A S — Software Developer | AI & Data Science" },
-      { property: "og:description", content: "Software Developer and AI & Data Science graduate building practical software products." },
+      { property: "og:title", content: "Abhinav A S — Python Full Stack Developer in Bengaluru" },
+      {
+        property: "og:description",
+        content:
+          "I build Django and Flask APIs and React applications. Explore my e-commerce, phishing detection and food delivery projects, resume and experience.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -95,7 +104,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap",
+      },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),
@@ -110,7 +122,11 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
-        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem('portfolio-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}})()` }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('portfolio-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}})()`,
+          }}
+        />
       </head>
       <body>
         {children}
