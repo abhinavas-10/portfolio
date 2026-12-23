@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
-import { motion, useMotionValue, useSpring } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
 import type { Variants } from "motion/react";
 import {
   ArrowUpRight,
   ArrowDown,
+  Copy,
+  Check,
   MapPin,
   Github,
   Linkedin,
@@ -18,9 +20,8 @@ import { ProjectCollection } from "@/components/ProjectCollection";
 import { Button } from "@/components/ui/button";
 
 // ===== Resume and certificates =====
+const EMAIL = "abhinavasashok@gmail.com";
 const RESUME_PATH = "/Abhinav%20a%20s.pdf";
-const CERTIFICATES_URL =
-  "https://drive.google.com/drive/folders/19XM01C6Ys4guD4tN00iTfVpxxaFGK4iD?usp=drive_link";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -29,13 +30,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "I build Django and Flask APIs and React applications. Explore my e-commerce, phishing detection and food delivery projects, resume and experience.",
+          "I build Django and Flask APIs and React applications. Explore my e-commerce, food delivery and phishing detection projects, resume and experience.",
       },
       { property: "og:title", content: "Abhinav A S — Python Full Stack Developer in Bengaluru" },
       {
         property: "og:description",
         content:
-          "I build Django and Flask APIs and React applications. Explore my e-commerce, phishing detection and food delivery projects, resume and experience.",
+          "I build Django and Flask APIs and React applications. Explore my e-commerce, food delivery and phishing detection projects, resume and experience.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://abhinavas.vercel.app/" },
@@ -49,7 +50,7 @@ export const Route = createFileRoute("/")({
       {
         name: "twitter:description",
         content:
-          "I build Django and Flask APIs and React applications. Explore my e-commerce, phishing detection and food delivery projects, resume and experience.",
+          "I build Django and Flask APIs and React applications. Explore my e-commerce, food delivery and phishing detection projects, resume and experience.",
       },
       { name: "twitter:image", content: "https://abhinavas.vercel.app/og-image.png" },
     ],
@@ -89,9 +90,10 @@ function SectionLabel({ number, children }: { number: string; children: React.Re
   );
 }
 
+const LINKEDIN_URL = "https://www.linkedin.com/in/abhinav-a-s-korattiyil/";
 const profiles = [
   { name: "GitHub", url: "https://github.com/abhinavas-10", Icon: Github },
-  { name: "LinkedIn", url: "https://www.linkedin.com/in/abhinav-a-s-korattiyil/", Icon: Linkedin },
+  { name: "LinkedIn", url: LINKEDIN_URL, Icon: Linkedin },
 ];
 
 function ProfileLinks({ showLabels = false }: { showLabels?: boolean }) {
@@ -141,42 +143,6 @@ function ThemeToggle() {
   );
 }
 
-function MagneticLink({
-  children,
-  className = "",
-  href,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  href: string;
-}) {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 260, damping: 20 });
-  const springY = useSpring(y, { stiffness: 260, damping: 20 });
-
-  const handleMove = (event: ReactMouseEvent<HTMLAnchorElement>) => {
-    const bounds = event.currentTarget.getBoundingClientRect();
-    x.set((event.clientX - bounds.left - bounds.width / 2) * 0.16);
-    y.set((event.clientY - bounds.top - bounds.height / 2) * 0.16);
-  };
-
-  return (
-    <motion.a
-      href={href}
-      className={className}
-      style={{ x: springX, y: springY }}
-      onMouseMove={handleMove}
-      onMouseLeave={() => {
-        x.set(0);
-        y.set(0);
-      }}
-    >
-      {children}
-    </motion.a>
-  );
-}
-
 function Hero() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -195,7 +161,7 @@ function Hero() {
             const bounds = section.getBoundingClientRect();
             return bounds.top <= marker && bounds.bottom > marker;
           }) ?? sections[0];
-        if (current) setActiveSection(current.id);
+        if (current) setActiveSection(current.id === "skills" ? "about" : current.id);
       });
     };
     updateActiveSection();
@@ -215,31 +181,7 @@ function Hero() {
   );
 
   return (
-    <header
-      className="hero"
-      id="top"
-      onPointerMove={(event) => {
-        if (
-          event.pointerType !== "mouse" ||
-          window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        )
-          return;
-        const el = event.currentTarget;
-        const box = el.getBoundingClientRect();
-        el.style.setProperty(
-          "--drift-x",
-          ((event.clientX - box.left) / box.width - 0.5) * 16 + "px",
-        );
-        el.style.setProperty(
-          "--drift-y",
-          ((event.clientY - box.top) / box.height - 0.5) * 8 + "px",
-        );
-      }}
-      onPointerLeave={({ currentTarget }) => {
-        currentTarget.style.removeProperty("--drift-x");
-        currentTarget.style.removeProperty("--drift-y");
-      }}
-    >
+    <>
       <nav
         className="hero-nav"
         aria-label="Primary navigation"
@@ -260,7 +202,9 @@ function Hero() {
           <a className="wordmark" href="#top" aria-label="Back to top">
             AAS<span>.</span>
           </a>
-          <span className="availability">Open to work</span>
+          <a className="availability" href="#contact" aria-label="Open to work — contact Abhinav">
+            Open to work
+          </a>
         </div>
         <button
           type="button"
@@ -285,53 +229,84 @@ function Hero() {
           <ThemeToggle />
         </div>
       </nav>
-      <div className="cover">
-        <div className="cover-art">
-          <div className="orbits" aria-hidden="true">
-            <i />
-            <i />
-            <i />
+      <header
+        className="hero"
+        id="top"
+        onPointerMove={(event) => {
+          if (
+            event.pointerType !== "mouse" ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          )
+            return;
+          const el = event.currentTarget;
+          const box = el.getBoundingClientRect();
+          el.style.setProperty(
+            "--drift-x",
+            ((event.clientX - box.left) / box.width - 0.5) * 16 + "px",
+          );
+          el.style.setProperty(
+            "--drift-y",
+            ((event.clientY - box.top) / box.height - 0.5) * 8 + "px",
+          );
+        }}
+        onPointerLeave={({ currentTarget }) => {
+          currentTarget.style.removeProperty("--drift-x");
+          currentTarget.style.removeProperty("--drift-y");
+        }}
+      >
+        <div className="cover">
+          <div className="cover-art">
+            <div className="orbits" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </div>
+            <HeroName />
+            <img
+              className="cover-figure"
+              alt=""
+              src="/abhinav-illustration.webp"
+              width="887"
+              height="1774"
+              fetchPriority="high"
+              draggable="false"
+            />
           </div>
-          <HeroName />
-          <img
-            className="cover-figure"
-            alt=""
-            src="/abhinav-illustration.webp"
-            width="887"
-            height="1774"
-            fetchPriority="high"
-            draggable="false"
-          />
+          <div className="cover-role">
+            <p>
+              Python Full Stack <br />
+              Developer
+            </p>
+            <ul className="cover-stack" aria-label="Main technologies">
+              {["Python", "Django", "React", "SQL"].map((technology) => (
+                <li key={technology}>{technology}</li>
+              ))}
+            </ul>
+            <span>
+              <MapPin size={18} aria-hidden /> Bengaluru, India
+            </span>
+          </div>
+          <div className="cover-actions">
+            <a className="cover-projects" href="#work">
+              View projects <ArrowUpRight aria-hidden size={22} />
+            </a>
+            <a
+              aria-label="Download resume PDF"
+              className="cover-resume"
+              href={RESUME_PATH}
+              download="Abhinav-A-S-Resume.pdf"
+            >
+              Resume <ArrowDown aria-hidden size={19} />
+            </a>
+          </div>
+          <div className="cover-guide">
+            <a href="#about" aria-label="Scroll to profile">
+              Scroll <ArrowDown aria-hidden size={16} />
+            </a>
+          </div>
         </div>
-        <div className="cover-role">
-          <p>
-            Python Full Stack <br />
-            Developer
-          </p>
-          <ul className="cover-stack" aria-label="Main technologies">
-            {["Python", "Django", "React", "SQL"].map((technology) => (
-              <li key={technology}>{technology}</li>
-            ))}
-          </ul>
-          <span>
-            <MapPin size={18} aria-hidden /> Bengaluru, India
-          </span>
-        </div>
-        <div className="cover-actions">
-          <a className="cover-projects" href="#work">
-            View projects <ArrowUpRight aria-hidden size={22} />
-          </a>
-          <a className="cover-resume" href={RESUME_PATH} download="Abhinav-A-S-Resume.pdf">
-            Resume <ArrowDown aria-hidden size={19} />
-          </a>
-        </div>
-        <div className="cover-guide">
-          <a href="#about" aria-label="Scroll to profile">
-            Scroll <ArrowDown aria-hidden size={16} />
-          </a>
-        </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }
 
@@ -357,8 +332,8 @@ function About() {
             TypeScript to build interfaces.
           </p>
           <p>
-            My projects tackle everyday problems, from keeping a storefront fast when its backend is
-            slow to helping users understand a phishing prediction.
+            I am looking for Python backend and full-stack roles. My projects cover catalog caching,
+            order tracking and error handling in a machine learning application.
           </p>
         </motion.div>
       </motion.div>
@@ -449,25 +424,21 @@ function Contact() {
     <footer className="contact section-pad" id="contact">
       <SectionLabel number="05">Contact</SectionLabel>
       <div className="contact-layout">
-        <p>Hiring for a Python or full-stack role?</p>
+        <p>Open to Python backend and full-stack roles · Bengaluru, India</p>
         <h2>
           LET’S MAKE
           <br />
           <em>IT WORK.</em>
         </h2>
-        <MagneticLink href="mailto:abhinavasashok@gmail.com" className="email-link">
-          abhinavasashok@gmail.com <ArrowUpRight aria-hidden />
-        </MagneticLink>
-        <ContactForm />
+        <ContactLinks />
+        {formEndpoint && <ContactForm />}
       </div>
       <div className="footer-row">
         <span>Available for software development opportunities</span>
         <div className="social-links">
           <ProfileLinks showLabels />
           <ResumeLink label="Resume" />
-          <a href={CERTIFICATES_URL} target="_blank" rel="noreferrer">
-            Certificates
-          </a>
+          <a href={`mailto:${EMAIL}?subject=Certificate%20request`}>Request certificates</a>
         </div>
         <a href="#top">Back to top</a>
       </div>
@@ -475,24 +446,67 @@ function Contact() {
   );
 }
 
+function ContactLinks() {
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "manual">("idle");
+  const address = useRef<HTMLAnchorElement>(null);
+  useEffect(() => {
+    if (copyState === "idle") return;
+    const timer = window.setTimeout(() => setCopyState("idle"), 4000);
+    return () => window.clearTimeout(timer);
+  }, [copyState]);
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopyState("copied");
+    } catch {
+      if (address.current) {
+        const range = document.createRange();
+        range.selectNodeContents(address.current);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+      }
+      setCopyState("manual");
+    }
+  }
+  return (
+    <div className="contact-options">
+      <a ref={address} href={"mailto:" + EMAIL} className="email-link">
+        {EMAIL}
+        <ArrowUpRight aria-hidden />
+      </a>
+      <div className="contact-shortcuts">
+        <button type="button" onClick={copyEmail}>
+          {copyState === "copied" ? (
+            <Check aria-hidden size={17} />
+          ) : (
+            <Copy aria-hidden size={17} />
+          )}{" "}
+          <span aria-live="polite">{copyState === "copied" ? "Email copied" : "Copy email"}</span>
+        </button>
+        <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">
+          <Linkedin size={17} aria-hidden />
+          LinkedIn
+        </a>
+        <ResumeLink label="View resume" />
+        <a href={RESUME_PATH} download="Abhinav-A-S-Resume.pdf">
+          Download PDF <ArrowDown aria-hidden size={16} />
+        </a>
+      </div>
+      {copyState === "manual" && <p role="status">Select and copy the email address above.</p>}
+    </div>
+  );
+}
 const formEndpoint = import.meta.env["VITE_FORMSPREE_ENDPOINT"]?.trim();
 
 function ContactForm() {
   const [values, setValues] = useState({ name: "", email: "", message: "" });
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error" | "config">(
-    "idle",
-  );
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [statusMessage, setStatusMessage] = useState("");
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!formEndpoint) {
-      setStatus("config");
-      setStatusMessage(
-        "The contact form is not connected yet. Please use LinkedIn while the form endpoint is configured.",
-      );
-      return;
-    }
+    if (!formEndpoint || status === "submitting") return;
 
     if (
       !values.name.trim() ||
@@ -509,16 +523,19 @@ function ContactForm() {
     try {
       const response = await fetch(formEndpoint, {
         method: "POST",
+        signal: AbortSignal.timeout(15000),
         headers: { Accept: "application/json", "Content-Type": "application/json" },
         body: JSON.stringify(values),
       });
       if (!response.ok) throw new Error("Form submission failed");
       setValues({ name: "", email: "", message: "" });
       setStatus("success");
-      setStatusMessage("Thanks — your message was sent successfully.");
+      setStatusMessage("Thank you. Your message was submitted.");
     } catch {
       setStatus("error");
-      setStatusMessage("Your message could not be sent. Please try again or use LinkedIn.");
+      setStatusMessage(
+        "I could not confirm delivery. Your message is still here. Please email me directly or use LinkedIn.",
+      );
     }
   };
 
@@ -526,7 +543,6 @@ function ContactForm() {
     <form className="contact-form" onSubmit={handleSubmit} noValidate>
       <div className="contact-form-heading">
         <p>Or send a short note.</p>
-        {!formEndpoint ? <span>Form endpoint not configured yet.</span> : null}
       </div>
       <div className="contact-form-fields">
         <label htmlFor="contact-name">Name</label>

@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
+import { Route as WorkFoodrushRouteImport } from './routes/work.foodrush'
+import { Route as WorkNovaRouteImport } from './routes/work.nova'
 import { Route as WorkPhishieldRouteImport } from './routes/work.phishield'
 import { Route as ApiPublicMediaStatusRouteImport } from './routes/api.public.media-status'
 
@@ -22,6 +24,16 @@ const IndexRoute = IndexRouteImport.update({
 const WorkIndexRoute = WorkIndexRouteImport.update({
   id: '/work/',
   path: '/work/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkFoodrushRoute = WorkFoodrushRouteImport.update({
+  id: '/work/foodrush',
+  path: '/work/foodrush',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkNovaRoute = WorkNovaRouteImport.update({
+  id: '/work/nova',
+  path: '/work/nova',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkPhishieldRoute = WorkPhishieldRouteImport.update({
@@ -37,12 +49,16 @@ const ApiPublicMediaStatusRoute = ApiPublicMediaStatusRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/work/foodrush': typeof WorkFoodrushRoute
+  '/work/nova': typeof WorkNovaRoute
   '/work/phishield': typeof WorkPhishieldRoute
   '/work/': typeof WorkIndexRoute
   '/api/public/media-status': typeof ApiPublicMediaStatusRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/work/foodrush': typeof WorkFoodrushRoute
+  '/work/nova': typeof WorkNovaRoute
   '/work/phishield': typeof WorkPhishieldRoute
   '/work': typeof WorkIndexRoute
   '/api/public/media-status': typeof ApiPublicMediaStatusRoute
@@ -50,21 +66,43 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/work/foodrush': typeof WorkFoodrushRoute
+  '/work/nova': typeof WorkNovaRoute
   '/work/phishield': typeof WorkPhishieldRoute
   '/work/': typeof WorkIndexRoute
   '/api/public/media-status': typeof ApiPublicMediaStatusRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/work/phishield' | '/work/' | '/api/public/media-status'
+  fullPaths:
+    | '/'
+    | '/work/foodrush'
+    | '/work/nova'
+    | '/work/phishield'
+    | '/work/'
+    | '/api/public/media-status'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/work/phishield' | '/work' | '/api/public/media-status'
+  to:
+    | '/'
+    | '/work/foodrush'
+    | '/work/nova'
+    | '/work/phishield'
+    | '/work'
+    | '/api/public/media-status'
   id:
-    '__root__' | '/' | '/work/phishield' | '/work/' | '/api/public/media-status'
+    | '__root__'
+    | '/'
+    | '/work/foodrush'
+    | '/work/nova'
+    | '/work/phishield'
+    | '/work/'
+    | '/api/public/media-status'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  WorkFoodrushRoute: typeof WorkFoodrushRoute
+  WorkNovaRoute: typeof WorkNovaRoute
   WorkPhishieldRoute: typeof WorkPhishieldRoute
   WorkIndexRoute: typeof WorkIndexRoute
   ApiPublicMediaStatusRoute: typeof ApiPublicMediaStatusRoute
@@ -86,6 +124,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/foodrush': {
+      id: '/work/foodrush'
+      path: '/work/foodrush'
+      fullPath: '/work/foodrush'
+      preLoaderRoute: typeof WorkFoodrushRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/nova': {
+      id: '/work/nova'
+      path: '/work/nova'
+      fullPath: '/work/nova'
+      preLoaderRoute: typeof WorkNovaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work/phishield': {
       id: '/work/phishield'
       path: '/work/phishield'
@@ -105,6 +157,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  WorkFoodrushRoute: WorkFoodrushRoute,
+  WorkNovaRoute: WorkNovaRoute,
   WorkPhishieldRoute: WorkPhishieldRoute,
   WorkIndexRoute: WorkIndexRoute,
   ApiPublicMediaStatusRoute: ApiPublicMediaStatusRoute,

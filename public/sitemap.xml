@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://abhinavas.vercel.app/</loc></url>
+  <url><loc>https://abhinavas.vercel.app/work</loc></url>
+  <url><loc>https://abhinavas.vercel.app/work/nova</loc></url>
+  <url><loc>https://abhinavas.vercel.app/work/foodrush</loc></url>
   <url><loc>https://abhinavas.vercel.app/work/phishield</loc></url>
 </urlset>
