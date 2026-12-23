@@ -2,7 +2,17 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import type { Variants } from "motion/react";
-import { ArrowUpRight, ArrowDown, MapPin, Menu, X, Moon, Sun } from "lucide-react";
+import {
+  ArrowUpRight,
+  ArrowDown,
+  MapPin,
+  Github,
+  Linkedin,
+  Menu,
+  X,
+  Moon,
+  Sun,
+} from "lucide-react";
 import { HeroName } from "@/components/HeroName";
 import { ProjectCollection } from "@/components/ProjectCollection";
 import { Button } from "@/components/ui/button";
@@ -77,6 +87,27 @@ function SectionLabel({ number, children }: { number: string; children: React.Re
       <span>{children}</span>
     </div>
   );
+}
+
+const profiles = [
+  { name: "GitHub", url: "https://github.com/abhinavas-10", Icon: Github },
+  { name: "LinkedIn", url: "https://www.linkedin.com/in/abhinav-a-s-korattiyil/", Icon: Linkedin },
+];
+
+function ProfileLinks({ showLabels = false }: { showLabels?: boolean }) {
+  return profiles.map(({ name, url, Icon }) => (
+    <a
+      key={name}
+      aria-label={name}
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={name}
+    >
+      <Icon aria-hidden size={showLabels ? 18 : 22} />
+      {showLabels && name}
+    </a>
+  ));
 }
 
 function ThemeToggle() {
@@ -221,9 +252,12 @@ function Hero() {
           if (event.target instanceof Element && event.target.closest("a")) setMenuOpen(false);
         }}
       >
-        <a className="wordmark" href="#top" aria-label="Back to top">
-          AAS<span>.</span>
-        </a>
+        <div className="brand-row">
+          <a className="wordmark" href="#top" aria-label="Back to top">
+            AAS<span>.</span>
+          </a>
+          <span className="availability">Open to work</span>
+        </div>
         <button
           type="button"
           className="menu-trigger"
@@ -243,7 +277,7 @@ function Hero() {
           {navLink("contact", "Contact")}
         </div>
         <div className="hero-tools">
-          <span className="availability">Open to work</span>
+          <ProfileLinks />
           <ThemeToggle />
         </div>
       </nav>
@@ -415,16 +449,7 @@ function Contact() {
       <div className="footer-row">
         <span>Available for software development opportunities</span>
         <div className="social-links">
-          <a
-            href="https://www.linkedin.com/in/abhinav-a-s-korattiyil/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            LinkedIn
-          </a>
-          <a href="https://github.com/abhinavas-10" target="_blank" rel="noreferrer">
-            GitHub
-          </a>
+          <ProfileLinks showLabels />
           <ResumeLink label="Resume" />
           <a href={CERTIFICATES_URL} target="_blank" rel="noreferrer">
             Certificates

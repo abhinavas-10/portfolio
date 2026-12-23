@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowUpRight, Moon, Sun } from "lucide-react";
+import { Github, ArrowLeft, ArrowUpRight, Moon, Sun } from "lucide-react";
 import { motion } from "motion/react";
 
 export const Route = createFileRoute("/work/phishield")({
@@ -115,7 +115,7 @@ function PhishieldCaseStudy() {
               rel="noreferrer"
               aria-label="Open the PHISHIELD repository in a new tab"
             >
-              GitHub <ArrowUpRight aria-hidden size={16} />
+              <Github aria-hidden size={17} /> GitHub <ArrowUpRight aria-hidden size={16} />
             </a>
           </div>
         </div>

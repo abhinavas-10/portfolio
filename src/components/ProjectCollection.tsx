@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Github, ArrowRight, ArrowUpRight } from "lucide-react";
 const projects = [
   {
     number: "01",
@@ -123,7 +123,7 @@ function Project({ project, index }: { project: (typeof projects)[number]; index
             rel="noreferrer"
             aria-label={`${project.title} on GitHub`}
           >
-            GitHub <ArrowUpRight aria-hidden size={17} />
+            <Github aria-hidden size={17} /> GitHub <ArrowUpRight aria-hidden size={17} />
           </a>
           {project.slug === "phishield" && (
             <Link to="/work/phishield">
