@@ -1,20 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import type { Variants } from "motion/react";
-import {
-  ArrowUpRight,
-  ArrowDownRight,
-  Download,
-  Github,
-  Linkedin,
-  MapPin,
-  Menu,
-  X,
-  Moon,
-  Sun,
-} from "lucide-react";
-import { PortraitViewer } from "@/components/PortraitViewer";
+import { ArrowUpRight, ArrowDown, MapPin, Menu, X, Moon, Sun } from "lucide-react";
+import { HeroName } from "@/components/HeroName";
+import { ProjectCollection } from "@/components/ProjectCollection";
 import { Button } from "@/components/ui/button";
 
 // ===== Resume and certificates =====
@@ -194,7 +184,27 @@ function Hero() {
   );
 
   return (
-    <header className="hero" id="top">
+    <header
+      className="hero"
+      id="top"
+      onPointerMove={(event) => {
+        if (event.pointerType !== "mouse") return;
+        const el = event.currentTarget;
+        const box = el.getBoundingClientRect();
+        el.style.setProperty(
+          "--drift-x",
+          ((event.clientX - box.left) / box.width - 0.5) * 16 + "px",
+        );
+        el.style.setProperty(
+          "--drift-y",
+          ((event.clientY - box.top) / box.height - 0.5) * 8 + "px",
+        );
+      }}
+      onPointerLeave={({ currentTarget }) => {
+        currentTarget.style.removeProperty("--drift-x");
+        currentTarget.style.removeProperty("--drift-y");
+      }}
+    >
       <nav
         className="hero-nav"
         aria-label="Primary navigation"
@@ -228,53 +238,50 @@ function Hero() {
         <div id="nav-links" className="hero-nav-links" data-open={menuOpen}>
           {navLink("top", "Home")}
           {navLink("about", "About")}
-          <Link to="/work">Projects</Link>
+          {navLink("work", "Projects")}
           {navLink("experience", "Experience")}
           {navLink("contact", "Contact")}
         </div>
         <div className="hero-tools">
-          <a
-            href="https://github.com/abhinavas-10"
-            aria-label="GitHub"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Github aria-hidden size={23} />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/abhinav-a-s-korattiyil/"
-            aria-label="LinkedIn"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Linkedin aria-hidden size={22} />
-          </a>
+          <span className="availability">Open to work</span>
           <ThemeToggle />
         </div>
       </nav>
-      <div className="hero-layout">
-        <div className="hero-intro">
-          <div className="hero-status">
-            <span>Open to work</span>
-            <span>
-              <MapPin size={18} aria-hidden /> Bengaluru, India
-            </span>
+      <div className="cover">
+        <div className="cover-art">
+          <div className="orbits" aria-hidden="true">
+            <i />
+            <i />
+            <i />
           </div>
-          <h1>ABHINAV A S</h1>
-          <p className="hero-role">Python Full Stack Developer</p>
-          <p className="hero-description">
-            I build web applications and REST APIs with Python, Django, React and SQL.
-          </p>
-          <div className="hero-actions">
-            <Link className="primary-action" to="/work">
-              View Projects <ArrowDownRight aria-hidden size={22} />
-            </Link>
-            <a href={RESUME_PATH} download="Abhinav-A-S-Resume.pdf">
-              Download Resume <Download aria-hidden size={21} />
-            </a>
-          </div>
+          <HeroName />
+          <img
+            className="cover-figure"
+            alt=""
+            src="/abhinav-illustration.webp"
+            width="887"
+            height="1774"
+            fetchPriority="high"
+            draggable="false"
+          />
         </div>
-        <PortraitViewer />
+        <div className="cover-role">
+          <p>
+            Python Full Stack <br />
+            Developer
+          </p>
+          <span>
+            <MapPin size={18} aria-hidden /> Bengaluru, India
+          </span>
+        </div>
+        <div className="cover-actions">
+          <a className="cover-projects" href="#work">
+            View projects <ArrowUpRight aria-hidden size={22} />
+          </a>
+          <a className="cover-resume" href={RESUME_PATH} download="Abhinav-A-S-Resume.pdf">
+            Resume <ArrowDown aria-hidden size={19} />
+          </a>
+        </div>
       </div>
     </header>
   );
@@ -549,6 +556,7 @@ function Portfolio() {
         <Hero />
         <About />
         <Skills />
+        <ProjectCollection />
         <Experience />
         <Contact />
       </main>
