@@ -219,7 +219,11 @@ function Hero() {
       className="hero"
       id="top"
       onPointerMove={(event) => {
-        if (event.pointerType !== "mouse") return;
+        if (
+          event.pointerType !== "mouse" ||
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          return;
         const el = event.currentTarget;
         const box = el.getBoundingClientRect();
         el.style.setProperty(
@@ -304,6 +308,11 @@ function Hero() {
             Python Full Stack <br />
             Developer
           </p>
+          <ul className="cover-stack" aria-label="Main technologies">
+            {["Python", "Django", "React", "SQL"].map((technology) => (
+              <li key={technology}>{technology}</li>
+            ))}
+          </ul>
           <span>
             <MapPin size={18} aria-hidden /> Bengaluru, India
           </span>
@@ -314,6 +323,11 @@ function Hero() {
           </a>
           <a className="cover-resume" href={RESUME_PATH} download="Abhinav-A-S-Resume.pdf">
             Resume <ArrowDown aria-hidden size={19} />
+          </a>
+        </div>
+        <div className="cover-guide">
+          <a href="#about" aria-label="Scroll to profile">
+            Scroll <ArrowDown aria-hidden size={16} />
           </a>
         </div>
       </div>
