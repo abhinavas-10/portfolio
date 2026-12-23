@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { Github, ArrowRight, ArrowUpRight } from "lucide-react";
 const projects = [
   {
-    number: "01",
     slug: "nova",
     title: "NOVA",
     subtitle: "Fashion e-commerce platform",
@@ -19,23 +18,6 @@ const projects = [
     githubUrl: "https://github.com/abhinavas-10/NOVA",
   },
   {
-    number: "02",
-    slug: "phishield",
-    title: "PHISHIELD",
-    subtitle: "Machine learning for phishing detection",
-    hasScreenshot: true,
-    screenshotPath: "/projects/phishield.jpg",
-    alt: "PHISHIELD URL scanner and scan form",
-    problem:
-      "How can a user tell the difference between a phishing prediction and a scan that failed?",
-    solution:
-      "I connected a React scanner to a Flask prediction API. The interface separates sample data, invalid input, failed requests and completed predictions.",
-    stack: ["Python", "Flask", "Scikit-learn", "React", "TypeScript"],
-    liveUrl: "https://phishield-gamma.vercel.app/",
-    githubUrl: "https://github.com/abhinavas-10/PHISHIELD",
-  },
-  {
-    number: "03",
     slug: "foodrush",
     title: "FoodRush",
     subtitle: "Food delivery platform",
@@ -51,6 +33,21 @@ const projects = [
     stack: ["React", "TypeScript", "Python", "Django REST Framework", "PostgreSQL"],
     liveUrl: "https://food-rush-mu.vercel.app/",
     githubUrl: "https://github.com/abhinavas-10/FoodRush",
+  },
+  {
+    slug: "phishield",
+    title: "PHISHIELD",
+    subtitle: "Machine learning for phishing detection",
+    hasScreenshot: true,
+    screenshotPath: "/projects/phishield.jpg",
+    alt: "PHISHIELD URL scanner and scan form",
+    problem:
+      "How can a user tell the difference between a phishing prediction and a scan that failed?",
+    solution:
+      "I connected a React scanner to a Flask prediction API. The interface separates sample data, invalid input, failed requests and completed predictions.",
+    stack: ["Python", "Flask", "Scikit-learn", "React", "TypeScript"],
+    liveUrl: "https://phishield-gamma.vercel.app/",
+    githubUrl: "https://github.com/abhinavas-10/PHISHIELD",
   },
 ];
 
@@ -86,7 +83,7 @@ function Project({ project, index }: { project: (typeof projects)[number]; index
         )}
       </a>
       <div className="project-copy">
-        <p className="project-type">Selected work / {project.number}</p>
+        <p className="project-type">Selected work / {String(index + 1).padStart(2, "0")}</p>
         <h3>{project.title}</h3>
         <p className="project-subtitle">{project.subtitle}</p>
         <div className="case-note">
@@ -146,7 +143,7 @@ export function ProjectCollection() {
           <br />
           BE USED.
         </h2>
-        <p>Selected projects in e-commerce, phishing detection, and food delivery.</p>
+        <p>Selected projects in e-commerce, food delivery, and phishing detection.</p>
       </div>
       <div className="projects">
         {projects.map((project, index) => (

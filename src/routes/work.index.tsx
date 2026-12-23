@@ -5,7 +5,7 @@ export const Route = createFileRoute("/work/")({
   head: () => ({
     meta: [
       { title: "Selected Work — Abhinav A S" },
-      { name: "description", content: "Explore NOVA, PHISHIELD and FoodRush." },
+      { name: "description", content: "Explore NOVA, FoodRush and PHISHIELD." },
     ],
   }),
   component: WorkPage,

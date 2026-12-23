@@ -80,7 +80,7 @@ function PhishieldCaseStudy() {
           <ArrowLeft aria-hidden size={16} /> All projects
         </Link>
         <span className="case-nav-tools">
-          AAS / Case 02{" "}
+          AAS / Case 03{" "}
           <button
             className="theme-toggle"
             type="button"
