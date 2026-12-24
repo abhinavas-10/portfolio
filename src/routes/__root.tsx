@@ -86,14 +86,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "I build Django and Flask APIs and React applications. Explore my e-commerce, phishing detection and food delivery projects, resume and experience.",
+          "Based in Bengaluru, India, and originally from Kozhikode, Kerala, I build Django and Flask APIs and React applications. Explore my e-commerce, phishing detection and food delivery projects, resume and experience.",
       },
       { name: "author", content: "Abhinav A S" },
       { property: "og:title", content: "Abhinav A S — Python Full Stack Developer in Bengaluru" },
       {
         property: "og:description",
         content:
-          "I build Django and Flask APIs and React applications. Explore my e-commerce, phishing detection and food delivery projects, resume and experience.",
+          "Based in Bengaluru, India, and originally from Kozhikode, Kerala, I build Django and Flask APIs and React applications. Explore my e-commerce, phishing detection and food delivery projects, resume and experience.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -30,13 +30,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "I build Django and Flask APIs and React applications. Explore my e-commerce, food delivery and phishing detection projects, resume and experience.",
+          "Based in Bengaluru, India, and originally from Kozhikode, Kerala, I build Django and Flask APIs and React applications. Explore my e-commerce, food delivery and phishing detection projects, resume and experience.",
       },
       { property: "og:title", content: "Abhinav A S — Python Full Stack Developer in Bengaluru" },
       {
         property: "og:description",
         content:
-          "I build Django and Flask APIs and React applications. Explore my e-commerce, food delivery and phishing detection projects, resume and experience.",
+          "Based in Bengaluru, India, and originally from Kozhikode, Kerala, I build Django and Flask APIs and React applications. Explore my e-commerce, food delivery and phishing detection projects, resume and experience.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://abhinavas.vercel.app/" },
@@ -50,7 +50,7 @@ export const Route = createFileRoute("/")({
       {
         name: "twitter:description",
         content:
-          "I build Django and Flask APIs and React applications. Explore my e-commerce, food delivery and phishing detection projects, resume and experience.",
+          "Based in Bengaluru, India, and originally from Kozhikode, Kerala, I build Django and Flask APIs and React applications. Explore my e-commerce, food delivery and phishing detection projects, resume and experience.",
       },
       { name: "twitter:image", content: "https://abhinavas.vercel.app/og-image.png" },
     ],
@@ -283,7 +283,7 @@ function Hero() {
               ))}
             </ul>
             <span>
-              <MapPin size={18} aria-hidden /> Bengaluru, India
+              <MapPin size={18} aria-hidden /> Based in Bengaluru, India
             </span>
           </div>
           <div className="cover-actions">
@@ -327,9 +327,9 @@ function About() {
         </motion.p>
         <motion.div className="about-copy" variants={reveal}>
           <p>
-            I am Abhinav A S, an Artificial Intelligence and Data Science graduate based in
-            Bengaluru. I use Django and Flask to build APIs, SQL to work with data, and React and
-            TypeScript to build interfaces.
+            I am Abhinav A S, an Artificial Intelligence and Data Science graduate. Originally from
+            Kozhikode, Kerala, I am currently based in Bengaluru. I use Django and Flask to build
+            APIs, SQL to work with data, and React and TypeScript to build interfaces.
           </p>
           <p>
             I am looking for Python backend and full-stack roles. My projects cover catalog caching,
@@ -424,7 +424,7 @@ function Contact() {
     <footer className="contact section-pad" id="contact">
       <SectionLabel number="05">Contact</SectionLabel>
       <div className="contact-layout">
-        <p>Open to Python backend and full-stack roles · Bengaluru, India</p>
+        <p>Open to Python backend and full-stack roles · Based in Bengaluru, India</p>
         <h2>
           LET’S MAKE
           <br />
@@ -434,7 +434,7 @@ function Contact() {
         {formEndpoint && <ContactForm />}
       </div>
       <div className="footer-row">
-        <span>Available for software development opportunities</span>
+        <span>Based in Bengaluru, India · Available for software development opportunities</span>
         <div className="social-links">
           <ProfileLinks showLabels />
           <ResumeLink label="Resume" />

@@ -5,10 +5,9 @@ export const projects = [
     subtitle: "Fashion e-commerce platform",
     screenshotPath: "/projects/nova.jpg",
     alt: "NOVA streetwear storefront",
-    problem:
-      "A slow catalog request delayed browsing. Products without a usable photo also showed up in search.",
+    problem: "Shoppers had to wait for products to load, and some items appeared without photos.",
     solution:
-      "I shared concurrent catalog requests and applied one photo rule across the shop, search and product pages. Staff can still see the full inventory.",
+      "I made the shop load products more efficiently and hide items without photos from shoppers. Staff can still see every item.",
     stack: ["React", "TypeScript", "Django REST Framework", "PostgreSQL", "Cloudinary"],
     liveUrl: "https://nova-fashion-house.vercel.app/",
     githubUrl: "https://github.com/abhinavas-10/NOVA",
@@ -24,9 +23,9 @@ export const projects = [
     screenshotPath: "/projects/foodrush.jpg",
     alt: "FoodRush restaurant discovery page",
     problem:
-      "A customer, restaurant owner and delivery partner need different controls for the same order.",
+      "Customers need to track their food, while restaurant owners and delivery partners need to update the same order.",
     solution:
-      "I built role-specific views around a shared Django order record. A customer can place a demo order and follow its progress without making a payment.",
+      "I built separate views for each role so everyone can follow the same order. Customers can place and track a demo order without paying.",
     stack: ["React", "TypeScript", "Python", "Django REST Framework", "PostgreSQL"],
     liveUrl: "https://food-rush-mu.vercel.app/",
     githubUrl: "https://github.com/abhinavas-10/FoodRush",
@@ -41,10 +40,9 @@ export const projects = [
     subtitle: "Machine learning for phishing detection",
     screenshotPath: "/projects/phishield.jpg",
     alt: "PHISHIELD URL scanner and scan form",
-    problem:
-      "After someone edits a URL, a delayed response can show a verdict for the previous address.",
+    problem: "When a scan takes time, changing the link could show a result for the wrong website.",
     solution:
-      "I clear the old verdict when the input changes, ignore late responses and show a retry option if the prediction service fails.",
+      "I clear the old result when the link changes and let users try again if the scan fails.",
     stack: ["Python", "Flask", "Scikit-learn", "React", "TypeScript"],
     liveUrl: "https://phishield-gamma.vercel.app/",
     githubUrl: "https://github.com/abhinavas-10/PHISHIELD",
