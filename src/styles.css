@@ -478,3 +478,59 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 }
 
 .work-nav { padding: 1.5rem clamp(1.25rem,4vw,4.5rem); background: var(--ink); color: var(--paper); }
+
+/* The OS draws the hotspot. Only the surrounding orbit is animated. */
+.orbit-cursor { display: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html[data-orbit] body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13'%3E%3Ccircle cx='6.5' cy='6.5' r='4.2' fill='%23bafa60' stroke='%23070806' stroke-width='1.6'/%3E%3C/svg%3E") 6 6, auto;
+  }
+  html[data-orbit] :is(a[href],button:enabled,summary,[role=button]) {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M3 3L20 10L12 12L10 20Z' fill='%23bafa60' stroke='%23070806' stroke-linejoin='round' stroke-width='1.8'/%3E%3C/svg%3E") 3 3, pointer;
+  }
+  html[data-orbit] .orbit-cursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    z-index: 1000;
+    pointer-events: none;
+    user-select: none;
+    color: #bafa60;
+  }
+  .orbit-track {
+    position: absolute;
+    inset: -20px auto auto -20px;
+    width: 40px;
+    height: 40px;
+    transition: transform .18s ease-out;
+    filter: drop-shadow(0 0 1px #030500) drop-shadow(0 0 1px #03050088);
+  }
+  .orbit-track svg { transform: rotate(var(--bearing)); transition: transform .24s cubic-bezier(.2,.8,.25,1); }
+  html[data-orbit="action"] .orbit-track { transform: scale(1.36); }
+  html[data-orbit="demo"] .orbit-track { transform: scale(1.18); }
+  html[data-orbit] .orbit-cursor[data-pressed] .orbit-track { transform: scale(.72); transition-duration: .075s; }
+  .orbit-cursor span {
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    position: absolute;
+    top: var(--label-y,16px);
+    left: var(--label-x,22px);
+    width: 100px;
+    padding: 9px 0;
+    text-align: center;
+    border: 1px solid #070806;
+    background: #bafa60;
+    color: #070806;
+    border-radius: 40px;
+    font: 700 10px/1.2 "Archivo",sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: scale(.9);
+    transition: opacity .14s, transform .18s;
+  }
+  html[data-orbit="demo"] .orbit-cursor span { opacity: 1; transform: scale(1); }
+  html[data-orbit] .project-visual::after { display: none; }
+}
